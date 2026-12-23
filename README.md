@@ -19,13 +19,13 @@ A blog built with MongoDB, Express, React and Node.js. Users can register, write
 
 ## Run locally
 
-1. In `api/index.js`, set your MongoDB connection string in `mongoose.connect()`.
-2. Start the API on port 4000:
+1. Copy `api/.env.example` to `api/.env` and fill in your MongoDB connection string and a long random `JWT_SECRET`.
+2. Start the API on port 4000 (Node.js 20.6 or newer):
 
    ```sh
    cd api
    npm install
-   node index.js
+   node --env-file=.env index.js
    ```
 
 3. Start the client on port 3000:
@@ -36,7 +36,7 @@ A blog built with MongoDB, Express, React and Node.js. Users can register, write
    npm start
    ```
 
-This is a learning project. Before using it in production, move the connection string and the JWT secret into environment variables.
+This is a learning project.
 
 ## Author
 

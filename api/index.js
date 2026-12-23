@@ -13,14 +13,19 @@ const fs = require('fs');
 
 
 const salt = bcrypt.genSaltSync(10);
-const secret = 'REMOVED';
+const { MONGO_URI, JWT_SECRET: secret } = process.env;
+
+if (!MONGO_URI || !secret) {
+   console.error('Set MONGO_URI and JWT_SECRET in api/.env (see .env.example).');
+   process.exit(1);
+}
  
 app.use(cors({credentials:true,origin:'http://localhost:3000'}));
 app.use(express.json());
 app.use(cookieParser());
 app.use('/uploads', express.static(__dirname + '/uploads'));
 
-mongoose.connect('#');
+mongoose.connect(MONGO_URI);
 
 app.post('/register', async (req, res) => {
    const { username, password } = req.body;
